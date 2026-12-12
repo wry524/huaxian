@@ -1,0 +1,55 @@
+name: Release Web Highlighter
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+
+      - name: 打包 Firefox 扩展安装包
+        run: |
+          mkdir -p dist
+          zip -r "dist/jiancai-highlighter-firefox-${GITHUB_REF_NAME}.zip" \
+            manifest.json \
+            background.js \
+            content.js \
+            content.css \
+            popup.html \
+            popup.css \
+            popup.js \
+            icons/icon16.png \
+            icons/icon48.png \
+            icons/icon128.png
+
+      - name: 创建 GitHub Release 并上传附件
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cat <<'EOF' > release_notes.md
+          ## 简彩划线（网页划线高亮插件）
+
+          极简、零依赖的 Firefox（Manifest V3）网页划线高亮扩展，参考五彩划线核心体验。
+
+          ### 主要特性
+          - **任意网页划词高亮**：选中文字即弹出五色悬浮条（暖黄、嫩绿、浅蓝、柔粉、淡紫），高对比度纸感配色兼顾浅/深色网页。
+          - **刷新自动恢复**：本地持久化保存位置与上下文锚点，兼容动态加载与 SPA 页面。
+          - **一键导入 Obsidian**：支持 `obsidian://new` 一键生成带 YAML 属性的笔记与导出 `.md` 文件。
+
+          ### 安装方法（Firefox）
+          1. 下载下方附件 `jiancai-highlighter-firefox-*.zip` 并解压，在 `about:debugging#/runtime/this-firefox` 选择解压目录内的 `manifest.json` 临时载入；
+          2. 或将 `.zip` 上传至 [Mozilla 开发者中心](https://addons.mozilla.org/developers/)（选择 **On your own** 自行分发）获取签名 `.xpi` 后永久安装。
+          EOF
+
+          gh release create "${GITHUB_REF_NAME}" \
+            "dist/jiancai-highlighter-firefox-${GITHUB_REF_NAME}.zip" \
+            --title "简彩划线 ${GITHUB_REF_NAME}" \
+            --notes-file release_notes.md
