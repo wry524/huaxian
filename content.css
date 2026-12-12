@@ -1,0 +1,70 @@
+/* 简彩划线 - 网页内高亮标记样式（高可读纸感粉彩实底 + 深炭黑文字，兼顾浅/深色网页） */
+
+mark.wh-highlight {
+  color: #1c1917 !important;
+  border-radius: 3px;
+  padding: 0.05em 2px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  cursor: pointer;
+  transition: background-color 0.15s ease, box-shadow 0.2s ease;
+}
+
+mark.wh-highlight a {
+  color: #1d4ed8 !important;
+}
+
+mark.wh-highlight[data-wh-color="yellow"] {
+  background-color: #fef08a;
+}
+mark.wh-highlight[data-wh-color="yellow"]:hover {
+  background-color: #fde047;
+}
+
+mark.wh-highlight[data-wh-color="green"] {
+  background-color: #bbf7d0;
+}
+mark.wh-highlight[data-wh-color="green"]:hover {
+  background-color: #86efac;
+}
+
+mark.wh-highlight[data-wh-color="blue"] {
+  background-color: #bfdbfe;
+}
+mark.wh-highlight[data-wh-color="blue"]:hover {
+  background-color: #93c5fd;
+}
+
+mark.wh-highlight[data-wh-color="pink"] {
+  background-color: #fbcfe8;
+}
+mark.wh-highlight[data-wh-color="pink"]:hover {
+  background-color: #f9a8d4;
+}
+
+mark.wh-highlight[data-wh-color="purple"] {
+  background-color: #e9d5ff;
+}
+mark.wh-highlight[data-wh-color="purple"]:hover {
+  background-color: #d8b4fe;
+}
+
+/* 从弹窗点击定位时的闪烁提示动画 */
+@keyframes wh-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(79, 70, 229, 0.65);
+  }
+  35% {
+    box-shadow: 0 0 0 6px rgba(79, 70, 229, 0.35);
+  }
+  70% {
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.2);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(79, 70, 229, 0);
+  }
+}
+
+mark.wh-highlight.wh-flash {
+  animation: wh-pulse 1.2s ease-out 1;
+}

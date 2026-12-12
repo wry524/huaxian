@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>简彩划线</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <h1 class="title">简彩划线</h1>
+      </div>
+      <label class="switch-wrap" title="开启或暂停网页划词浮窗">
+        <span class="switch-label">启用划线</span>
+        <input type="checkbox" id="toggle-enabled" class="switch-input" checked />
+        <span class="switch-slider"></span>
+      </label>
+    </header>
+
+    <section id="toolbar" class="toolbar">
+      <span id="count-text" class="count-text">本页共 0 条高亮</span>
+      <div class="toolbar-actions">
+        <button type="button" id="btn-copy-all" class="btn btn-secondary" disabled>复制</button>
+        <button type="button" id="btn-clear-all" class="btn btn-danger" disabled>清空本页</button>
+      </div>
+    </section>
+
+    <section id="obsidian-bar" class="obsidian-bar">
+      <div class="obsidian-actions">
+        <button type="button" id="btn-send-obsidian" class="btn btn-primary" disabled>发送到 Obsidian</button>
+        <button type="button" id="btn-export-md" class="btn btn-secondary" disabled>导出 .md</button>
+      </div>
+      <button type="button" id="btn-obsidian-settings" class="btn-link" title="配置 Obsidian 仓库与存放目录">目录设置</button>
+    </section>
+
+    <section id="obsidian-settings" class="obsidian-settings hidden">
+      <label class="field-row">
+        <span class="field-label">仓库名</span>
+        <input type="text" id="input-obsidian-vault" class="field-input" placeholder="留空则使用默认打开的仓库" />
+      </label>
+      <label class="field-row">
+        <span class="field-label">存放目录</span>
+        <input type="text" id="input-obsidian-folder" class="field-input" placeholder="如：Clippings/网页划线（选填）" />
+      </label>
+      <div class="settings-footer">
+        <span class="field-tip">目录填仓库内相对路径（非硬盘盘符路径）</span>
+        <button type="button" id="btn-save-obsidian-cfg" class="btn btn-secondary">保存设置</button>
+      </div>
+    </section>
+
+    <div id="obsidian-status" class="obsidian-status hidden">
+      <span id="obsidian-status-text"></span>
+      <a id="link-manual-obsidian" class="manual-link" href="#">手动打开 Obsidian</a>
+    </div>
+
+    <div id="permission-hint" class="permission-hint hidden">
+      <span>尚未授予网页访问权限，点击授权后即可在所有网页划线</span>
+      <button type="button" id="btn-grant-perm" class="btn-grant">立即授权</button>
+    </div>
+
+    <div id="refresh-hint" class="refresh-hint hidden">
+      当前页面尚未加载划线脚本，刷新网页后即可查看并划线。
+    </div>
+
+    <main id="content" class="content">
+      <div id="list-container" class="highlight-list"></div>
+      <div id="empty-state" class="state-box hidden">
+        <div class="state-title">暂无划线记录</div>
+        <div class="state-desc">在网页任意位置选中文字，即可弹出色条划线高亮</div>
+      </div>
+      <div id="unsupported-state" class="state-box hidden">
+        <div class="state-title">不支持当前页面</div>
+        <div class="state-desc">当前系统页面不支持划线，请在普通网页中使用</div>
+      </div>
+    </main>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
